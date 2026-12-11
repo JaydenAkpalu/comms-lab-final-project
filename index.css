@@ -66,3 +66,100 @@ img {
     display: block;
     max-width: 100%;
 }
+
+/* Header */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    border-bottom: 1px solid rgba(246, 242, 234, 0.15);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+}
+
+.site-nav {
+    display: flex;
+    gap: 32px;
+}
+
+.site-nav a {
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+.site-nav a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Stage: arrows on each side of the book, info underneath */
+.stage {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1100px) 56px;
+    justify-content: center;
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 24px;
+    padding: 48px 24px;
+}
+
+.book {
+    grid-column: 2;
+}
+
+.open-button,
+.book-info {
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+}
+
+/* Spreads and pages */
+.spread {
+    display: flex;
+    height: 640px;
+    margin-bottom: 40px;
+}
+
+.page {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 56px 52px;
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+.page-left {
+    border-radius: 6px 0 0 6px;
+    box-shadow: inset -18px 0 24px -18px rgba(0, 0, 0, 0.3);
+}
+
+.page-right {
+    border-radius: 0 6px 6px 0;
+    box-shadow: inset 18px 0 24px -18px rgba(0, 0, 0, 0.3);
+}
+
+.page-number {
+    position: absolute;
+    bottom: 24px;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.page-left .page-number {
+    left: 52px;
+}
+
+.page-right .page-number {
+    right: 52px;
+}
