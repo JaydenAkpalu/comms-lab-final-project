@@ -1,16 +1,18 @@
 /* Colours and fonts */
 :root {
-    --desk: #1f2a2b;
-    --paper: #f6f2ea;
-    --paper-shade: #e9e2d5;
-    --line: #d8d0c2;
-    --ink: #1d1d1b;
-    --ink-soft: #5c5a55;
+    --desk: #0f1719;
+    --paper: #f3f4f1;
+    --paper-shade: #e3e8e5;
+    --line: #d2d9d6;
+    --grid: rgba(15, 118, 110, 0.07);
+    --ink: #16201f;
+    --ink-soft: #55605e;
     --accent: #0f766e;
-    --light: #f6f2ea;
+    --light: #eef2f1;
 
-    --font-display: "DM Serif Display", Georgia, serif;
+    --font-display: "Space Grotesk", Arial, sans-serif;
     --font-body: "Inter", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "Courier New", monospace;
 }
 
 /* Reset */
@@ -37,8 +39,9 @@ p {
 h1,
 h2 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     line-height: 1.1;
+    letter-spacing: -0.01em;
 }
 
 ul,
@@ -77,9 +80,10 @@ img {
 }
 
 .logo {
-    font-family: var(--font-display);
-    font-size: 22px;
-    letter-spacing: 0.04em;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
 }
 
 .site-nav {
@@ -136,6 +140,10 @@ img {
     gap: 18px;
     padding: 56px 52px;
     background-color: var(--paper);
+    background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
     color: var(--ink);
 }
 
@@ -152,7 +160,8 @@ img {
 .page-number {
     position: absolute;
     bottom: 24px;
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 12px;
     color: var(--ink-soft);
 }
 
@@ -180,34 +189,42 @@ img {
 }
 
 .cover-label {
+    font-family: var(--font-mono);
     font-size: 13px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: 0.08em;
     opacity: 0.85;
 }
 
+.cover-label::before {
+    content: "// ";
+}
+
 .cover-title {
-    font-size: 64px;
+    font-size: 60px;
 }
 
 .cover-subtitle {
-    font-size: 16px;
+    font-family: var(--font-mono);
+    font-size: 14px;
     opacity: 0.85;
 }
 
 .cover-art {
     flex: 1;
     margin-top: 24px;
-    border: 1px solid rgba(246, 242, 234, 0.4);
+    border: 1px solid rgba(238, 242, 241, 0.4);
     border-radius: 4px;
+    background-image:
+        linear-gradient(rgba(238, 242, 241, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(238, 242, 241, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
 }
 
 /* Page content */
 .page-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: lowercase;
     color: var(--ink-soft);
 }
 
@@ -229,10 +246,16 @@ img {
 }
 
 .tags li {
-    padding: 4px 14px;
+    padding: 4px 10px;
     border: 1px solid var(--ink);
-    border-radius: 999px;
-    font-size: 13px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.tags li::before {
+    content: "#";
+    color: var(--accent);
 }
 
 /* Contents */
@@ -250,13 +273,15 @@ img {
 
 .contents-number,
 .contents-page {
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 12px;
     color: var(--ink-soft);
 }
 
 .contents-title {
     font-family: var(--font-display);
-    font-size: 24px;
+    font-size: 22px;
+    font-weight: 500;
 }
 
 .contents-page {
@@ -279,7 +304,12 @@ img {
     margin-top: -6px;
 }
 
-.project-meta,
+.project-meta {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+}
+
 .project-team {
     font-size: 14px;
     color: var(--ink-soft);
@@ -290,11 +320,16 @@ img {
 }
 
 .project-subtitle {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: lowercase;
     color: var(--ink-soft);
+}
+
+.project-subtitle::before {
+    content: "// ";
+    color: var(--accent);
 }
 
 .project-links {
@@ -307,8 +342,8 @@ img {
 /* Buttons on the pages */
 .button {
     display: inline-block;
-    padding: 11px 22px;
-    border-radius: 999px;
+    padding: 11px 20px;
+    border-radius: 4px;
     font-size: 15px;
     font-weight: 500;
     text-align: center;
@@ -360,8 +395,8 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(246, 242, 234, 0.5);
-    border-radius: 50%;
+    border: 1px solid rgba(238, 242, 241, 0.5);
+    border-radius: 6px;
     font-size: 22px;
     color: var(--light);
     transition: background-color 0.2s, color 0.2s;
@@ -384,7 +419,7 @@ img {
 
 .open-button {
     padding: 14px 32px;
-    border-radius: 999px;
+    border-radius: 4px;
     background-color: var(--light);
     color: var(--desk);
     font-weight: 600;
@@ -407,7 +442,8 @@ img {
 }
 
 .hint {
-    font-size: 14px;
+    font-family: var(--font-mono);
+    font-size: 13px;
     opacity: 0.7;
 }
 
@@ -415,51 +451,55 @@ img {
 .spread {
     border-radius: 6px;
     box-shadow:
-        0 2px 0 #e4ddcf,
-        0 4px 0 #d8cfbf,
-        0 6px 0 #cbc1af,
-        0 30px 50px rgba(0, 0, 0, 0.4);
+        0 2px 0 #dfe4e1,
+        0 4px 0 #cfd6d3,
+        0 6px 0 #bfc7c4,
+        0 30px 50px rgba(0, 0, 0, 0.5);
 }
 
 .cover {
     box-shadow:
         inset 16px 0 0 rgba(0, 0, 0, 0.18),
-        2px 2px 0 #e4ddcf,
-        4px 4px 0 #d8cfbf,
-        0 30px 50px rgba(0, 0, 0, 0.4);
-}
-
-.page-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+        2px 2px 0 #dfe4e1,
+        4px 4px 0 #cfd6d3,
+        0 30px 50px rgba(0, 0, 0, 0.5);
 }
 
 .page-label::before {
-    content: "";
-    width: 24px;
-    height: 2px;
-    background-color: var(--accent);
+    content: "// ";
+    color: var(--accent);
 }
 
 .about-photo,
 .project-image {
     position: relative;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--line);
+}
+
+.about-photo::before,
+.about-photo::after,
+.project-image::before,
+.project-image::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: var(--accent);
+    border-style: solid;
 }
 
 .about-photo::before,
 .project-image::before {
-    content: "";
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    width: 90px;
-    height: 24px;
-    margin-left: -45px;
-    background-color: rgba(255, 252, 240, 0.75);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-    transform: rotate(-3deg);
+    top: -6px;
+    left: -6px;
+    border-width: 2px 0 0 2px;
+}
+
+.about-photo::after,
+.project-image::after {
+    right: -6px;
+    bottom: -6px;
+    border-width: 0 2px 2px 0;
 }
 
 ::selection {
