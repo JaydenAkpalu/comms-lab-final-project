@@ -410,3 +410,59 @@ img {
     font-size: 14px;
     opacity: 0.7;
 }
+
+/* Book theme */
+.spread {
+    border-radius: 6px;
+    box-shadow:
+        0 2px 0 #e4ddcf,
+        0 4px 0 #d8cfbf,
+        0 6px 0 #cbc1af,
+        0 30px 50px rgba(0, 0, 0, 0.4);
+}
+
+.cover {
+    box-shadow:
+        inset 16px 0 0 rgba(0, 0, 0, 0.18),
+        2px 2px 0 #e4ddcf,
+        4px 4px 0 #d8cfbf,
+        0 30px 50px rgba(0, 0, 0, 0.4);
+}
+
+.page-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-label::before {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background-color: var(--accent);
+}
+
+.about-photo,
+.project-image {
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.about-photo::before,
+.project-image::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 90px;
+    height: 24px;
+    margin-left: -45px;
+    background-color: rgba(255, 252, 240, 0.75);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    transform: rotate(-3deg);
+}
+
+::selection {
+    background-color: var(--accent);
+    color: var(--light);
+}
