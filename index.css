@@ -201,3 +201,154 @@ img {
     border: 1px solid rgba(246, 242, 234, 0.4);
     border-radius: 4px;
 }
+
+/* Page content */
+.page-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.page-title {
+    font-size: 44px;
+}
+
+/* About */
+.about-photo {
+    height: 170px;
+    background-color: var(--paper-shade);
+    border-radius: 4px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags li {
+    padding: 4px 14px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+/* Contents */
+.contents-list a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.contents-list li:last-child a {
+    border-bottom: none;
+}
+
+.contents-number,
+.contents-page {
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.contents-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+}
+
+.contents-page {
+    margin-left: auto;
+}
+
+.contents-list a:hover .contents-title {
+    color: var(--accent);
+}
+
+/* Project pages */
+.project-image {
+    flex: 1;
+    margin-bottom: 32px;
+    background-color: var(--paper-shade);
+    border-radius: 4px;
+}
+
+.page-right .page-title + .project-meta {
+    margin-top: -6px;
+}
+
+.project-meta,
+.project-team {
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.project-text {
+    font-size: 15px;
+}
+
+.project-subtitle {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.project-links {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+/* Buttons on the pages */
+.button {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.button-primary {
+    background-color: var(--accent);
+    color: var(--light);
+}
+
+.button-primary:hover {
+    background-color: #0b5e57;
+}
+
+.button-secondary {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+}
+
+.button-secondary:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+}
+
+/* Contact */
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-list .button {
+    display: block;
+}
+
+.close-button {
+    align-self: flex-start;
+    margin-top: auto;
+    margin-bottom: 20px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
