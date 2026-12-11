@@ -163,3 +163,41 @@ img {
 .page-right .page-number {
     right: 52px;
 }
+
+/* Front cover */
+.cover {
+    width: 50%;
+    height: 640px;
+    margin: 0 auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 64px 56px;
+    background-color: var(--accent);
+    color: var(--light);
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: inset 16px 0 0 rgba(0, 0, 0, 0.18), 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.cover-label {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.cover-title {
+    font-size: 64px;
+}
+
+.cover-subtitle {
+    font-size: 16px;
+    opacity: 0.85;
+}
+
+.cover-art {
+    flex: 1;
+    margin-top: 24px;
+    border: 1px solid rgba(246, 242, 234, 0.4);
+    border-radius: 4px;
+}
