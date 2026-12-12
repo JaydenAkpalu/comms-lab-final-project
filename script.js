@@ -3,6 +3,9 @@ const views = document.querySelectorAll(".cover, .spread");
 const prevButton = document.querySelector(".arrow-prev");
 const nextButton = document.querySelector(".arrow-next");
 const pageCounter = document.querySelector(".page-counter");
+const cover = document.querySelector(".cover");
+const openButton = document.querySelector(".open-button");
+const closeButton = document.querySelector(".close-button");
 
 // Two pages per spread, and the cover doesn't count as a page
 const totalPages = (views.length - 1) * 2;
@@ -21,6 +24,9 @@ function showView(index) {
     // No going back from the cover, and no going forward from the last spread
     prevButton.disabled = current === 0;
     nextButton.disabled = current === views.length - 1;
+
+    // "Open the book" only makes sense while the book is closed
+    openButton.hidden = current !== 0;
 
     updateCounter();
 }
@@ -46,6 +52,19 @@ prevButton.addEventListener("click", function () {
     if (current > 0) {
         showView(current - 1);
     }
+});
+
+// Opening the book goes to the first spread, closing it goes back to the cover
+cover.addEventListener("click", function () {
+    showView(1);
+});
+
+openButton.addEventListener("click", function () {
+    showView(1);
+});
+
+closeButton.addEventListener("click", function () {
+    showView(0);
 });
 
 showView(0);

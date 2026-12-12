@@ -185,6 +185,7 @@ img {
     color: var(--light);
     border-radius: 4px 10px 10px 4px;
     box-shadow: inset 16px 0 0 rgba(0, 0, 0, 0.18), 0 24px 48px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
 }
 
 .cover-label {
