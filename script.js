@@ -67,4 +67,33 @@ closeButton.addEventListener("click", function () {
     showView(0);
 });
 
+// Links like #about or #d2 turn to the spread that holds that section
+const pageLinks = document.querySelectorAll('a[href^="#"]');
+
+function findViewIndex(element) {
+    const view = element.closest(".cover, .spread");
+
+    for (let i = 0; i < views.length; i++) {
+        if (views[i] === view) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+for (let i = 0; i < pageLinks.length; i++) {
+    pageLinks[i].addEventListener("click", function (event) {
+        const id = this.getAttribute("href").substring(1);
+        const target = document.getElementById(id);
+
+        if (target === null) {
+            return;
+        }
+
+        // Stop the browser from jumping, and turn the page instead
+        event.preventDefault();
+        showView(findViewIndex(target));
+    });
+}
+
 showView(0);
