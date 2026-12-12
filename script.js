@@ -2,6 +2,10 @@
 const views = document.querySelectorAll(".cover, .spread");
 const prevButton = document.querySelector(".arrow-prev");
 const nextButton = document.querySelector(".arrow-next");
+const pageCounter = document.querySelector(".page-counter");
+
+// Two pages per spread, and the cover doesn't count as a page
+const totalPages = (views.length - 1) * 2;
 
 let current = 0;
 
@@ -17,6 +21,19 @@ function showView(index) {
     // No going back from the cover, and no going forward from the last spread
     prevButton.disabled = current === 0;
     nextButton.disabled = current === views.length - 1;
+
+    updateCounter();
+}
+
+// Spread 1 holds pages 1-2, spread 2 holds pages 3-4, and so on
+function updateCounter() {
+    if (current === 0) {
+        pageCounter.textContent = "Cover";
+    } else {
+        const leftPage = current * 2 - 1;
+        const rightPage = current * 2;
+        pageCounter.textContent = "Pages " + leftPage + "–" + rightPage + " of " + totalPages;
+    }
 }
 
 nextButton.addEventListener("click", function () {
