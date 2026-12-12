@@ -128,7 +128,6 @@ img {
 .spread {
     display: flex;
     height: 640px;
-    margin-bottom: 40px;
 }
 
 .page {
@@ -177,7 +176,7 @@ img {
 .cover {
     width: 50%;
     height: 640px;
-    margin: 0 auto 40px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -525,4 +524,15 @@ img {
 ::selection {
     background-color: var(--accent);
     color: var(--light);
+}
+
+/* One view at a time */
+.cover,
+.spread {
+    display: none;
+}
+
+.cover.is-visible,
+.spread.is-visible {
+    display: flex;
 }
