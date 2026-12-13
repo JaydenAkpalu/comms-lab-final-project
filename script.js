@@ -42,29 +42,133 @@ function updateCounter() {
     }
 }
 
-nextButton.addEventListener("click", function () {
-    if (current < views.length - 1) {
-        showView(current + 1);
+// Page-turn animation
+const book = document.querySelector(".book");
+let isTurning = false;
+
+// Copies a page for the animation, without its id so ids stay unique
+function copyPage(page) {
+    const copy = page.cloneNode(true);
+    copy.removeAttribute("id");
+
+    const inner = copy.querySelectorAll("[id]");
+    for (let i = 0; i < inner.length; i++) {
+        inner[i].removeAttribute("id");
     }
+    return copy;
+}
+
+// Turns to a view with the right animation, ignoring clicks mid-turn
+function turnTo(index) {
+    if (isTurning || index === current || index < 0 || index >= views.length) {
+        return;
+    }
+    isTurning = true;
+
+    if (current === 0) {
+        openCover(index);
+    } else if (index === 0) {
+        closeCover();
+    } else {
+        flipPage(index);
+    }
+}
+
+// One page swings over the spine. Its front is the page you're leaving,
+// its back is the page you're turning to.
+function flipPage(index) {
+    const goingForward = index > current;
+    const from = views[current];
+    const to = views[index];
+
+    const flipper = document.createElement("div");
+    const under = document.createElement("div");
+    let front;
+    let back;
+
+    if (goingForward) {
+        flipper.className = "flipper forward";
+        under.className = "under left";
+        under.appendChild(copyPage(from.querySelector(".page-left")));
+        front = copyPage(from.querySelector(".page-right"));
+        back = copyPage(to.querySelector(".page-left"));
+    } else {
+        flipper.className = "flipper backward";
+        under.className = "under right";
+        under.appendChild(copyPage(from.querySelector(".page-right")));
+        front = copyPage(from.querySelector(".page-left"));
+        back = copyPage(to.querySelector(".page-right"));
+    }
+
+    back.classList.add("page-back");
+    flipper.appendChild(front);
+    flipper.appendChild(back);
+
+    // The new spread sits underneath while the page turns over it
+    showView(index);
+    book.appendChild(under);
+    book.appendChild(flipper);
+
+    flipper.addEventListener("animationend", function () {
+        flipper.remove();
+        under.remove();
+        isTurning = false;
+    });
+}
+
+// The cover swings open, then the first spread fades in
+function openCover(index) {
+    cover.classList.add("opening");
+
+    cover.addEventListener("animationend", function () {
+        cover.classList.remove("opening");
+        showView(index);
+
+        const spread = views[index];
+        spread.classList.add("fade-in");
+        spread.addEventListener("animationend", function () {
+            spread.classList.remove("fade-in");
+            isTurning = false;
+        }, { once: true });
+    }, { once: true });
+}
+
+// The spread fades out, then the cover swings shut
+function closeCover() {
+    const spread = views[current];
+    spread.classList.add("fade-out");
+
+    spread.addEventListener("animationend", function () {
+        spread.classList.remove("fade-out");
+        showView(0);
+
+        cover.classList.add("closing");
+        cover.addEventListener("animationend", function () {
+            cover.classList.remove("closing");
+            isTurning = false;
+        }, { once: true });
+    }, { once: true });
+}
+
+nextButton.addEventListener("click", function () {
+    turnTo(current + 1);
 });
 
 prevButton.addEventListener("click", function () {
-    if (current > 0) {
-        showView(current - 1);
-    }
+    turnTo(current - 1);
 });
 
 // Opening the book goes to the first spread, closing it goes back to the cover
 cover.addEventListener("click", function () {
-    showView(1);
+    turnTo(1);
 });
 
 openButton.addEventListener("click", function () {
-    showView(1);
+    turnTo(1);
 });
 
 closeButton.addEventListener("click", function () {
-    showView(0);
+    turnTo(0);
 });
 
 // Links like #about or #d2 turn to the spread that holds that section
@@ -92,7 +196,7 @@ for (let i = 0; i < pageLinks.length; i++) {
 
         // Stop the browser from jumping, and turn the page instead
         event.preventDefault();
-        showView(findViewIndex(target));
+        turnTo(findViewIndex(target));
     });
 }
 
