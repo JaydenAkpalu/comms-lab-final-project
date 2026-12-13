@@ -210,38 +210,106 @@ function turnSinglePage(index) {
     });
 }
 
-// The cover swings open, then the first page fades in
+// Copies the cover for the animation
+function copyCover() {
+    const copy = cover.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.classList.remove("is-visible");
+    copy.classList.add("cover-copy");
+    return copy;
+}
+
+// Opening the book: the cover turns over the spine like a page,
+// with the first pages already lying underneath
 function openCover(index) {
-    cover.classList.add("opening");
+    openButton.hidden = true;
+
+    // On phones the cover swings away to show the first page
+    if (isPhone()) {
+        const flipper = document.createElement("div");
+        flipper.className = "flipper single forward";
+        flipper.appendChild(copyCover());
+
+        showView(index);
+        book.appendChild(flipper);
+
+        flipper.addEventListener("animationend", function () {
+            flipper.remove();
+            isTurning = false;
+        });
+        return;
+    }
+
+    // First the closed book slides over so its spine sits in the middle
+    cover.classList.add("slide-right");
 
     cover.addEventListener("animationend", function () {
-        cover.classList.remove("opening");
-        showView(index);
+        cover.classList.remove("slide-right");
 
-        const shown = views[index];
-        shown.classList.add("fade-in");
-        shown.addEventListener("animationend", function () {
-            shown.classList.remove("fade-in");
+        const spread = views[index];
+        const flipper = document.createElement("div");
+        flipper.className = "flipper forward";
+
+        // Front of the turning page is the cover, its back is the first left page
+        const back = copyPage(spread.querySelector(".page-left"));
+        back.classList.add("page-back");
+        flipper.appendChild(copyCover());
+        flipper.appendChild(back);
+
+        // The left side stays empty until the cover lands there
+        showView(index);
+        spread.classList.add("left-empty");
+        book.appendChild(flipper);
+
+        flipper.addEventListener("animationend", function () {
+            spread.classList.remove("left-empty");
+            flipper.remove();
             isTurning = false;
-        }, { once: true });
+        });
     }, { once: true });
 }
 
-// The open page fades out, then the cover swings shut
+// Closing the book: the left page turns back over the spine and becomes the cover,
+// then the closed book slides back to the middle
 function closeCover() {
-    const shown = views[current];
-    shown.classList.add("fade-out");
+    // On phones the cover swings back in over the page
+    if (isPhone()) {
+        const flipper = document.createElement("div");
+        flipper.className = "flipper single backward";
+        flipper.appendChild(copyCover());
+        book.appendChild(flipper);
 
-    shown.addEventListener("animationend", function () {
-        shown.classList.remove("fade-out");
+        flipper.addEventListener("animationend", function () {
+            showView(0);
+            flipper.remove();
+            isTurning = false;
+        });
+        return;
+    }
+
+    const spread = views[current];
+    const flipper = document.createElement("div");
+    flipper.className = "flipper backward";
+
+    const back = copyCover();
+    back.classList.add("page-back");
+    flipper.appendChild(copyPage(spread.querySelector(".page-left")));
+    flipper.appendChild(back);
+
+    spread.classList.add("left-empty");
+    book.appendChild(flipper);
+
+    flipper.addEventListener("animationend", function () {
+        flipper.remove();
+        spread.classList.remove("left-empty");
         showView(0);
 
-        cover.classList.add("closing");
+        cover.classList.add("slide-center");
         cover.addEventListener("animationend", function () {
-            cover.classList.remove("closing");
+            cover.classList.remove("slide-center");
             isTurning = false;
         }, { once: true });
-    }, { once: true });
+    });
 }
 
 nextButton.addEventListener("click", function () {
