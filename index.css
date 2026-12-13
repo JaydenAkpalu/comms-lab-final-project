@@ -544,6 +544,7 @@ img {
 .book {
     position: relative;
     perspective: 2400px;
+    touch-action: pan-y;
 }
 
 .flipper,

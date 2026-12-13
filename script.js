@@ -29,7 +29,7 @@ function buildViews() {
         for (let i = 0; i < pages.length; i++) {
             views.push(pages[i]);
         }
-        hint.textContent = "Tap the arrows to turn";
+        hint.textContent = "Swipe or tap the arrows to turn";
     } else {
         for (let i = 0; i < spreads.length; i++) {
             views.push(spreads[i]);
@@ -271,6 +271,33 @@ book.addEventListener("click", function (event) {
     if (x > box.width - edgeWidth) {
         turnTo(current + 1);
     } else if (x < edgeWidth) {
+        turnTo(current - 1);
+    }
+});
+
+// Swiping left or right on a touch screen turns pages
+const minSwipe = 50;
+let touchStartX = 0;
+let touchStartY = 0;
+
+book.addEventListener("touchstart", function (event) {
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+}, { passive: true });
+
+book.addEventListener("touchend", function (event) {
+    const moveX = event.changedTouches[0].clientX - touchStartX;
+    const moveY = event.changedTouches[0].clientY - touchStartY;
+
+    // Only count it as a swipe if it is long enough and mostly sideways,
+    // so scrolling up and down doesn't turn the page
+    if (Math.abs(moveX) < minSwipe || Math.abs(moveX) < Math.abs(moveY)) {
+        return;
+    }
+
+    if (moveX < 0) {
+        turnTo(current + 1);
+    } else {
         turnTo(current - 1);
     }
 });
