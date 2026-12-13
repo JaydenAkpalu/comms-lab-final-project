@@ -14,6 +14,9 @@ const desktopHint = hint.textContent;
 // On phones the book shows one page at a time instead of a two-page spread
 const phoneScreen = window.matchMedia("(max-width: 820px)");
 
+// People who turn off animations in their system settings get instant page changes
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 // The cover and every spread (or every page on phones), in book order
 let views = [];
 let current = 0;
@@ -120,6 +123,12 @@ function turnTo(index) {
     if (isTurning || index === current || index < 0 || index >= views.length) {
         return;
     }
+
+    if (reducedMotion.matches) {
+        showView(index);
+        return;
+    }
+
     isTurning = true;
 
     if (current === 0) {
@@ -340,6 +349,13 @@ for (let i = 0; i < pageLinks.length; i++) {
         // Stop the browser from jumping, and turn the page instead
         event.preventDefault();
         turnTo(findViewIndex(target));
+
+        // Once the page has turned, move keyboard focus to where the link pointed,
+        // so keyboard and screen reader users carry on from the right place
+        target.setAttribute("tabindex", "-1");
+        setTimeout(function () {
+            target.focus({ preventScroll: true });
+        }, 1200);
     });
 }
 

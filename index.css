@@ -915,3 +915,32 @@ img {
         opacity: 1;
     }
 }
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.site-header a:focus-visible,
+.arrow:focus-visible,
+.open-button:focus-visible {
+    outline-color: var(--light);
+}
+
+.page:focus,
+.spread:focus,
+.cover:focus {
+    outline: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
