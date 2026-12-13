@@ -172,7 +172,7 @@ closeButton.addEventListener("click", function () {
 });
 
 // Clicking near the outer edge of a page turns it, like grabbing real paper
-const edgeWidth = 48;
+const edgeWidth = 32;
 
 book.addEventListener("click", function (event) {
     // The cover has its own click, and links and buttons keep theirs

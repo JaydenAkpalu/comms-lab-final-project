@@ -13,6 +13,8 @@
     --font-display: "Space Grotesk", Arial, sans-serif;
     --font-body: "Inter", Arial, sans-serif;
     --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+    --book-height: 640px;
 }
 
 /* Reset */
@@ -127,7 +129,7 @@ img {
 /* Spreads and pages */
 .spread {
     display: flex;
-    height: 640px;
+    height: var(--book-height);
 }
 
 .page {
@@ -175,7 +177,7 @@ img {
 /* Front cover */
 .cover {
     width: 50%;
-    height: 640px;
+    height: var(--book-height);
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -549,7 +551,7 @@ img {
     position: absolute;
     top: 0;
     width: 50%;
-    height: 640px;
+    height: var(--book-height);
 }
 
 .under {
@@ -680,7 +682,7 @@ img {
     content: "";
     position: absolute;
     top: 0;
-    width: 48px;
+    width: 32px;
     height: 100%;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -699,4 +701,69 @@ img {
 .spread .page-left:hover::after,
 .spread .page-right:hover::after {
     background-color: rgba(15, 118, 110, 0.06);
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    :root {
+        --book-height: 720px;
+    }
+
+    .site-header {
+        padding: 16px 24px;
+    }
+
+    .stage {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        column-gap: 12px;
+        padding: 32px 16px;
+    }
+
+    .arrow {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .page {
+        gap: 14px;
+        padding: 44px 36px;
+    }
+
+    .page-left .page-number {
+        left: 36px;
+    }
+
+    .page-right .page-number {
+        right: 36px;
+    }
+
+    .page-title {
+        font-size: 34px;
+    }
+
+    .cover {
+        padding: 48px 40px;
+    }
+
+    .cover-title {
+        font-size: 48px;
+    }
+
+    .contents-title {
+        font-size: 19px;
+    }
+
+    .project-text {
+        font-size: 14px;
+    }
+
+    .project-team {
+        font-size: 13px;
+    }
+
+    .button {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
 }
