@@ -673,3 +673,30 @@ img {
         transform: scale(0.98);
     }
 }
+
+/* Clickable page edges */
+.spread .page-left::after,
+.spread .page-right::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 48px;
+    height: 100%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.spread .page-left::after {
+    left: 0;
+    border-radius: 6px 0 0 6px;
+}
+
+.spread .page-right::after {
+    right: 0;
+    border-radius: 0 6px 6px 0;
+}
+
+.spread .page-left:hover::after,
+.spread .page-right:hover::after {
+    background-color: rgba(15, 118, 110, 0.06);
+}

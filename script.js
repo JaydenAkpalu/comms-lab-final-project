@@ -171,6 +171,25 @@ closeButton.addEventListener("click", function () {
     turnTo(0);
 });
 
+// Clicking near the outer edge of a page turns it, like grabbing real paper
+const edgeWidth = 48;
+
+book.addEventListener("click", function (event) {
+    // The cover has its own click, and links and buttons keep theirs
+    if (current === 0 || event.target.closest("a, button")) {
+        return;
+    }
+
+    const box = book.getBoundingClientRect();
+    const x = event.clientX - box.left;
+
+    if (x > box.width - edgeWidth) {
+        turnTo(current + 1);
+    } else if (x < edgeWidth) {
+        turnTo(current - 1);
+    }
+});
+
 // The left and right arrow keys turn pages too
 document.addEventListener("keydown", function (event) {
     if (event.key === "ArrowRight") {
