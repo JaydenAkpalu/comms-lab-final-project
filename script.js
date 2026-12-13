@@ -171,6 +171,15 @@ closeButton.addEventListener("click", function () {
     turnTo(0);
 });
 
+// The left and right arrow keys turn pages too
+document.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowRight") {
+        turnTo(current + 1);
+    } else if (event.key === "ArrowLeft") {
+        turnTo(current - 1);
+    }
+});
+
 // Links like #about or #d2 turn to the spread that holds that section
 const pageLinks = document.querySelectorAll('a[href^="#"]');
 
