@@ -1,27 +1,66 @@
-// The cover and every spread, in the order they appear in the book
-const views = document.querySelectorAll(".cover, .spread");
 const prevButton = document.querySelector(".arrow-prev");
 const nextButton = document.querySelector(".arrow-next");
 const pageCounter = document.querySelector(".page-counter");
+const hint = document.querySelector(".hint");
 const cover = document.querySelector(".cover");
 const openButton = document.querySelector(".open-button");
 const closeButton = document.querySelector(".close-button");
+const book = document.querySelector(".book");
 
-// Two pages per spread, and the cover doesn't count as a page
-const totalPages = (views.length - 1) * 2;
+const spreads = document.querySelectorAll(".spread");
+const pages = document.querySelectorAll(".spread .page");
+const desktopHint = hint.textContent;
 
+// On phones the book shows one page at a time instead of a two-page spread
+const phoneScreen = window.matchMedia("(max-width: 820px)");
+
+// The cover and every spread (or every page on phones), in book order
+let views = [];
 let current = 0;
 
-// Hide every view, then show only the one at this index
+function isPhone() {
+    return phoneScreen.matches;
+}
+
+function buildViews() {
+    views = [cover];
+
+    if (isPhone()) {
+        for (let i = 0; i < pages.length; i++) {
+            views.push(pages[i]);
+        }
+        hint.textContent = "Tap the arrows to turn";
+    } else {
+        for (let i = 0; i < spreads.length; i++) {
+            views.push(spreads[i]);
+        }
+        hint.textContent = desktopHint;
+    }
+}
+
+// Hide everything, then show only the view at this index
 function showView(index) {
-    for (let i = 0; i < views.length; i++) {
-        views[i].classList.remove("is-visible");
+    cover.classList.remove("is-visible");
+    for (let i = 0; i < spreads.length; i++) {
+        spreads[i].classList.remove("is-visible");
+    }
+    for (let i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("is-current");
     }
 
-    views[index].classList.add("is-visible");
+    const view = views[index];
+
+    if (view.classList.contains("page")) {
+        // A single page on phones: show its spread, but only this page in it
+        view.parentElement.classList.add("is-visible");
+        view.classList.add("is-current");
+    } else {
+        view.classList.add("is-visible");
+    }
+
     current = index;
 
-    // No going back from the cover, and no going forward from the last spread
+    // No going back from the cover, and no going forward from the last page
     prevButton.disabled = current === 0;
     nextButton.disabled = current === views.length - 1;
 
@@ -31,25 +70,43 @@ function showView(index) {
     updateCounter();
 }
 
-// Spread 1 holds pages 1-2, spread 2 holds pages 3-4, and so on
 function updateCounter() {
     if (current === 0) {
         pageCounter.textContent = "Cover";
+    } else if (isPhone()) {
+        pageCounter.textContent = "Page " + current + " of " + pages.length;
     } else {
+        // Spread 1 holds pages 1-2, spread 2 holds pages 3-4, and so on
         const leftPage = current * 2 - 1;
         const rightPage = current * 2;
-        pageCounter.textContent = "Pages " + leftPage + "–" + rightPage + " of " + totalPages;
+        pageCounter.textContent = "Pages " + leftPage + "–" + rightPage + " of " + pages.length;
     }
 }
 
+// When the screen crosses the phone size, keep the reader on the same page
+phoneScreen.addEventListener("change", function () {
+    let index = current;
+
+    if (current !== 0) {
+        if (isPhone()) {
+            index = current * 2 - 1;
+        } else {
+            index = Math.ceil(current / 2);
+        }
+    }
+
+    buildViews();
+    showView(index);
+});
+
 // Page-turn animation
-const book = document.querySelector(".book");
 let isTurning = false;
 
 // Copies a page for the animation, without its id so ids stay unique
 function copyPage(page) {
     const copy = page.cloneNode(true);
     copy.removeAttribute("id");
+    copy.classList.remove("is-current");
 
     const inner = copy.querySelectorAll("[id]");
     for (let i = 0; i < inner.length; i++) {
@@ -69,6 +126,8 @@ function turnTo(index) {
         openCover(index);
     } else if (index === 0) {
         closeCover();
+    } else if (isPhone()) {
+        turnSinglePage(index);
     } else {
         flipPage(index);
     }
@@ -116,7 +175,33 @@ function flipPage(index) {
     });
 }
 
-// The cover swings open, then the first spread fades in
+// On phones: going forward, the old page swings away to show the new one.
+// Going back, the previous page swings in over the current one.
+function turnSinglePage(index) {
+    const goingForward = index > current;
+    const flipper = document.createElement("div");
+
+    if (goingForward) {
+        flipper.className = "flipper single forward";
+        flipper.appendChild(copyPage(views[current]));
+        showView(index);
+    } else {
+        flipper.className = "flipper single backward";
+        flipper.appendChild(copyPage(views[index]));
+    }
+
+    book.appendChild(flipper);
+
+    flipper.addEventListener("animationend", function () {
+        if (!goingForward) {
+            showView(index);
+        }
+        flipper.remove();
+        isTurning = false;
+    });
+}
+
+// The cover swings open, then the first page fades in
 function openCover(index) {
     cover.classList.add("opening");
 
@@ -124,22 +209,22 @@ function openCover(index) {
         cover.classList.remove("opening");
         showView(index);
 
-        const spread = views[index];
-        spread.classList.add("fade-in");
-        spread.addEventListener("animationend", function () {
-            spread.classList.remove("fade-in");
+        const shown = views[index];
+        shown.classList.add("fade-in");
+        shown.addEventListener("animationend", function () {
+            shown.classList.remove("fade-in");
             isTurning = false;
         }, { once: true });
     }, { once: true });
 }
 
-// The spread fades out, then the cover swings shut
+// The open page fades out, then the cover swings shut
 function closeCover() {
-    const spread = views[current];
-    spread.classList.add("fade-out");
+    const shown = views[current];
+    shown.classList.add("fade-out");
 
-    spread.addEventListener("animationend", function () {
-        spread.classList.remove("fade-out");
+    shown.addEventListener("animationend", function () {
+        shown.classList.remove("fade-out");
         showView(0);
 
         cover.classList.add("closing");
@@ -158,7 +243,7 @@ prevButton.addEventListener("click", function () {
     turnTo(current - 1);
 });
 
-// Opening the book goes to the first spread, closing it goes back to the cover
+// Opening the book goes to the first page, closing it goes back to the cover
 cover.addEventListener("click", function () {
     turnTo(1);
 });
@@ -175,8 +260,8 @@ closeButton.addEventListener("click", function () {
 const edgeWidth = 32;
 
 book.addEventListener("click", function (event) {
-    // The cover has its own click, and links and buttons keep theirs
-    if (current === 0 || event.target.closest("a, button")) {
+    // Not on phones, not on the cover, and links and buttons keep their own clicks
+    if (isPhone() || current === 0 || event.target.closest("a, button")) {
         return;
     }
 
@@ -199,14 +284,17 @@ document.addEventListener("keydown", function (event) {
     }
 });
 
-// Links like #about or #d2 turn to the spread that holds that section
+// Links like #about or #d2 turn to the view that holds that section
 const pageLinks = document.querySelectorAll('a[href^="#"]');
 
 function findViewIndex(element) {
-    const view = element.closest(".cover, .spread");
+    // On phones a project link points at a whole spread, so use its first page
+    if (isPhone() && element.classList.contains("spread")) {
+        element = element.querySelector(".page");
+    }
 
     for (let i = 0; i < views.length; i++) {
-        if (views[i] === view) {
+        if (views[i].contains(element)) {
             return i;
         }
     }
@@ -228,4 +316,5 @@ for (let i = 0; i < pageLinks.length; i++) {
     });
 }
 
+buildViews();
 showView(0);
