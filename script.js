@@ -9,6 +9,7 @@ const book = document.querySelector(".book");
 
 const spreads = document.querySelectorAll(".spread");
 const pages = document.querySelectorAll(".spread .page");
+const tabs = document.querySelectorAll(".book-tabs a");
 const desktopHint = hint.textContent;
 
 // On phones the book shows one page at a time instead of a two-page spread
@@ -71,6 +72,7 @@ function showView(index) {
     openButton.hidden = current !== 0;
 
     updateCounter();
+    updateTabs();
 }
 
 function updateCounter() {
@@ -83,6 +85,21 @@ function updateCounter() {
         const leftPage = current * 2 - 1;
         const rightPage = current * 2;
         pageCounter.textContent = "Pages " + leftPage + "–" + rightPage + " of " + pages.length;
+    }
+}
+
+// Highlights the tab for the section you're looking at
+function updateTabs() {
+    const view = views[current];
+
+    for (let i = 0; i < tabs.length; i++) {
+        const target = document.getElementById(tabs[i].getAttribute("href").substring(1));
+
+        if (view.contains(target) || target.contains(view)) {
+            tabs[i].classList.add("is-active");
+        } else {
+            tabs[i].classList.remove("is-active");
+        }
     }
 }
 

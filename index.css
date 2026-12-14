@@ -72,46 +72,16 @@ img {
     max-width: 100%;
 }
 
-/* Header */
-.site-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 48px;
-    border-bottom: 1px solid rgba(246, 242, 234, 0.15);
-}
-
-.logo {
-    font-family: var(--font-mono);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-}
-
-.site-nav {
-    display: flex;
-    gap: 32px;
-}
-
-.site-nav a {
-    font-size: 15px;
-    opacity: 0.8;
-}
-
-.site-nav a:hover {
-    opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: 6px;
-}
-
 /* Stage: arrows on each side of the book, info underneath */
 .stage {
     display: grid;
     grid-template-columns: 56px minmax(0, 1100px) 56px;
     justify-content: center;
     align-items: center;
-    column-gap: 24px;
+    align-content: center;
+    column-gap: 56px;
     row-gap: 24px;
+    min-height: 100vh;
     padding: 48px 24px;
 }
 
@@ -529,6 +499,55 @@ img {
     display: flex;
 }
 
+/* Index tabs sticking out of the page edge */
+.book-tabs {
+    position: absolute;
+    top: 40px;
+    left: 100%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: left 0.35s ease-in-out, transform 0.3s ease;
+}
+
+/* While the book is closed the tabs sit on the edge of the cover */
+.book:has(.cover.is-visible) .book-tabs {
+    left: 75%;
+}
+
+.book:has(.cover.slide-right) .book-tabs {
+    left: 100%;
+}
+
+/* The tabs lift with the cover when you hover over it */
+.book:has(.cover.is-visible:hover) .book-tabs {
+    transform: translateY(-6px);
+}
+
+.book-tabs a {
+    writing-mode: vertical-rl;
+    padding: 12px 6px;
+    border-radius: 0 6px 6px 0;
+    background-color: var(--paper-shade);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.book-tabs a:hover {
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+.book-tabs a.is-active {
+    background-color: var(--accent);
+    color: var(--light);
+}
+
 /* Page-turn animation */
 .book {
     position: relative;
@@ -692,13 +711,9 @@ img {
         --book-height: 720px;
     }
 
-    .site-header {
-        padding: 16px 24px;
-    }
-
     .stage {
         grid-template-columns: 44px minmax(0, 1fr) 44px;
-        column-gap: 12px;
+        column-gap: 44px;
         padding: 32px 16px;
     }
 
@@ -757,23 +772,6 @@ img {
         --book-height: 600px;
     }
 
-    .site-header {
-        padding: 14px 16px;
-    }
-
-    .logo {
-        font-size: 13px;
-        letter-spacing: 0.04em;
-    }
-
-    .site-nav {
-        gap: 14px;
-    }
-
-    .site-nav a {
-        font-size: 14px;
-    }
-
     /* The book takes the full width, with the arrows underneath it */
     .stage {
         grid-template-columns: 1fr 1fr;
@@ -787,6 +785,22 @@ img {
         max-width: 480px;
         width: 100%;
         justify-self: center;
+        margin-top: 30px;
+    }
+
+    /* On phones the tabs stick out of the top edge instead */
+    .book-tabs,
+    .book:has(.cover.is-visible) .book-tabs {
+        top: auto;
+        bottom: 100%;
+        left: 12px;
+        flex-direction: row;
+    }
+
+    .book-tabs a {
+        writing-mode: horizontal-tb;
+        padding: 6px 9px 4px;
+        border-radius: 6px 6px 0 0;
     }
 
     .arrow-prev {
@@ -903,7 +917,6 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-.site-header a:focus-visible,
 .arrow:focus-visible,
 .open-button:focus-visible {
     outline-color: var(--light);
