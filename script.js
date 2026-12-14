@@ -71,6 +71,7 @@ function showView(index) {
     updateTabs();
 }
 
+// Not shown on screen, only read out by screen readers
 function updateCounter() {
     if (current === 0) {
         pageCounter.textContent = "Cover";

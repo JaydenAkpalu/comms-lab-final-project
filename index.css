@@ -426,9 +426,15 @@ img {
     gap: 4px;
 }
 
+/* The page numbers printed on the pages replace the counter on screen.
+   The counter stays hidden so screen readers still announce each turn. */
 .page-counter {
-    font-size: 15px;
-    font-weight: 600;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .hint {
