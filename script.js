@@ -4,6 +4,8 @@ const pageCounter = document.querySelector(".page-counter");
 const hint = document.querySelector(".hint");
 const cover = document.querySelector(".cover");
 const closeButton = document.querySelector(".close-button");
+const prevCorner = document.querySelector(".corner-prev");
+const nextCorner = document.querySelector(".corner-next");
 const book = document.querySelector(".book");
 
 const spreads = document.querySelectorAll(".spread");
@@ -32,7 +34,7 @@ function buildViews() {
         for (let i = 0; i < pages.length; i++) {
             views.push(pages[i]);
         }
-        hint.textContent = "Swipe or tap the arrows to turn";
+        hint.textContent = "Swipe or tap a page corner to turn";
     } else {
         for (let i = 0; i < spreads.length; i++) {
             views.push(spreads[i]);
@@ -66,6 +68,10 @@ function showView(index) {
     // No going back from the cover, and no going forward from the last page
     prevButton.disabled = current === 0;
     nextButton.disabled = current === views.length - 1;
+
+    // The cover opens with a click on it, so the corners only show inside the book
+    prevCorner.hidden = current === 0;
+    nextCorner.hidden = current === 0 || current === views.length - 1;
 
     updateCounter();
     updateTabs();
@@ -352,23 +358,13 @@ closeButton.addEventListener("click", function () {
     turnTo(0);
 });
 
-// Clicking near the outer edge of a page turns it, like grabbing real paper
-const edgeWidth = 32;
+// The folded corners turn the page, like grabbing the corner of real paper
+nextCorner.addEventListener("click", function () {
+    turnTo(current + 1);
+});
 
-book.addEventListener("click", function (event) {
-    // Not on phones, not on the cover, and links and buttons keep their own clicks
-    if (isPhone() || current === 0 || event.target.closest("a, button")) {
-        return;
-    }
-
-    const box = book.getBoundingClientRect();
-    const x = event.clientX - box.left;
-
-    if (x > box.width - edgeWidth) {
-        turnTo(current + 1);
-    } else if (x < edgeWidth) {
-        turnTo(current - 1);
-    }
+prevCorner.addEventListener("click", function () {
+    turnTo(current - 1);
 });
 
 // Swiping left or right on a touch screen turns pages

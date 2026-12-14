@@ -608,6 +608,54 @@ img {
     color: var(--light);
 }
 
+/* Folded page corners: a small dog-ear that lifts when you hover over it */
+.corner {
+    position: absolute;
+    bottom: 0;
+    z-index: 6;
+    width: 26px;
+    height: 26px;
+    transition: width 0.25s ease, height 0.25s ease, opacity 0.2s ease;
+}
+
+/* The half nearest the corner is the desk showing through,
+   the other half is the back of the lifted page */
+.corner-next {
+    right: 0;
+    border-radius: 0 0 6px 0;
+    background: linear-gradient(to bottom right,
+        var(--paper-shade) 0%,
+        #ffffff 38%,
+        #c3cbc8 50%,
+        var(--desk) 50%);
+}
+
+.corner-prev {
+    left: 0;
+    border-radius: 0 0 0 6px;
+    background: linear-gradient(to bottom left,
+        var(--paper-shade) 0%,
+        #ffffff 38%,
+        #c3cbc8 50%,
+        var(--desk) 50%);
+}
+
+.corner:hover,
+.corner:focus-visible {
+    width: 64px;
+    height: 64px;
+}
+
+.corner:focus-visible {
+    outline-offset: 2px;
+}
+
+/* Hidden while a page is turning */
+.book:has(.flipper) .corner {
+    opacity: 0;
+    pointer-events: none;
+}
+
 /* Page-turn animation */
 .book {
     position: relative;
@@ -911,12 +959,13 @@ img {
         box-shadow: inset 14px 0 18px -14px rgba(0, 0, 0, 0.3);
     }
 
+    /* Page numbers move in a little so the corners don't cover them */
     .page-left .page-number {
-        left: 24px;
+        left: 52px;
     }
 
     .page-right .page-number {
-        right: 24px;
+        right: 52px;
     }
 
     .page-title {
@@ -944,6 +993,12 @@ img {
         padding: 7px 9px;
         font-size: 11px;
         letter-spacing: 0.08em;
+    }
+
+    /* No hover on touch screens, so the corners stay a little bigger */
+    .corner {
+        width: 40px;
+        height: 40px;
     }
 
     /* Page turn for a single page */
