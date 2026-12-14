@@ -3,7 +3,6 @@ const nextButton = document.querySelector(".arrow-next");
 const pageCounter = document.querySelector(".page-counter");
 const hint = document.querySelector(".hint");
 const cover = document.querySelector(".cover");
-const openButton = document.querySelector(".open-button");
 const closeButton = document.querySelector(".close-button");
 const book = document.querySelector(".book");
 
@@ -67,9 +66,6 @@ function showView(index) {
     // No going back from the cover, and no going forward from the last page
     prevButton.disabled = current === 0;
     nextButton.disabled = current === views.length - 1;
-
-    // "Open the book" only makes sense while the book is closed
-    openButton.hidden = current !== 0;
 
     updateCounter();
     updateTabs();
@@ -231,6 +227,9 @@ function turnSinglePage(index) {
 function copyCover() {
     const copy = cover.cloneNode(true);
     copy.removeAttribute("id");
+    copy.removeAttribute("tabindex");
+    copy.removeAttribute("role");
+    copy.removeAttribute("aria-label");
     copy.classList.remove("is-visible");
     copy.classList.add("cover-copy");
     return copy;
@@ -239,8 +238,6 @@ function copyCover() {
 // Opening the book: the cover turns over the spine like a page,
 // with the first pages already lying underneath
 function openCover(index) {
-    openButton.hidden = true;
-
     // On phones the cover swings away to show the first page
     if (isPhone()) {
         const flipper = document.createElement("div");
@@ -342,8 +339,12 @@ cover.addEventListener("click", function () {
     turnTo(1);
 });
 
-openButton.addEventListener("click", function () {
-    turnTo(1);
+// Keyboard users can open the cover with Enter or Space
+cover.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        turnTo(1);
+    }
 });
 
 closeButton.addEventListener("click", function () {

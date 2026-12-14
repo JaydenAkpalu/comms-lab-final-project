@@ -89,7 +89,6 @@ img {
     grid-column: 2;
 }
 
-.open-button,
 .book-info {
     grid-column: 1 / -1;
     justify-self: center;
@@ -179,6 +178,24 @@ img {
     font-family: var(--font-mono);
     font-size: 14px;
     opacity: 0.85;
+}
+
+.cover-hint {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    animation: hint-pulse 2s ease-in-out infinite;
+}
+
+/* The hint fades in and out gently so it gets noticed */
+@keyframes hint-pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+    50% {
+        opacity: 1;
+    }
 }
 
 .cover-art {
@@ -401,19 +418,6 @@ img {
 .arrow:disabled:hover {
     background-color: transparent;
     color: var(--light);
-}
-
-.open-button {
-    padding: 14px 32px;
-    border-radius: 4px;
-    background-color: var(--light);
-    color: var(--desk);
-    font-weight: 600;
-    transition: background-color 0.2s;
-}
-
-.open-button:hover {
-    background-color: #ffffff;
 }
 
 .book-info {
@@ -815,12 +819,8 @@ img {
         justify-self: end;
     }
 
-    .open-button {
-        grid-row: 3;
-    }
-
     .book-info {
-        grid-row: 4;
+        grid-row: 3;
     }
 
     .cover {
@@ -917,8 +917,7 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-.arrow:focus-visible,
-.open-button:focus-visible {
+.arrow:focus-visible {
     outline-color: var(--light);
 }
 
@@ -926,6 +925,11 @@ button:focus-visible {
 .spread:focus,
 .cover:focus {
     outline: none;
+}
+
+.cover:focus-visible {
+    outline: 3px solid var(--light);
+    outline-offset: 4px;
 }
 
 /* Reduced motion */
