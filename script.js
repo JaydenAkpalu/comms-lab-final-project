@@ -1,7 +1,4 @@
-const prevButton = document.querySelector(".arrow-prev");
-const nextButton = document.querySelector(".arrow-next");
 const pageCounter = document.querySelector(".page-counter");
-const hint = document.querySelector(".hint");
 const cover = document.querySelector(".cover");
 const closeButton = document.querySelector(".close-button");
 const prevCorner = document.querySelector(".corner-prev");
@@ -11,7 +8,6 @@ const book = document.querySelector(".book");
 const spreads = document.querySelectorAll(".spread");
 const pages = document.querySelectorAll(".spread .page");
 const tabs = document.querySelectorAll(".book-tabs a");
-const desktopHint = hint.textContent;
 
 // On phones the book shows one page at a time instead of a two-page spread
 const phoneScreen = window.matchMedia("(max-width: 820px)");
@@ -34,12 +30,10 @@ function buildViews() {
         for (let i = 0; i < pages.length; i++) {
             views.push(pages[i]);
         }
-        hint.textContent = "Swipe or tap a page corner to turn";
     } else {
         for (let i = 0; i < spreads.length; i++) {
             views.push(spreads[i]);
         }
-        hint.textContent = desktopHint;
     }
 }
 
@@ -65,11 +59,7 @@ function showView(index) {
 
     current = index;
 
-    // No going back from the cover, and no going forward from the last page
-    prevButton.disabled = current === 0;
-    nextButton.disabled = current === views.length - 1;
-
-    // The cover opens with a click on it, so the corners only show inside the book
+    // No corners on the cover (you click it to open), and no next corner on the last page
     prevCorner.hidden = current === 0;
     nextCorner.hidden = current === 0 || current === views.length - 1;
 
@@ -332,14 +322,6 @@ function closeCover() {
         }, { once: true });
     });
 }
-
-nextButton.addEventListener("click", function () {
-    turnTo(current + 1);
-});
-
-prevButton.addEventListener("click", function () {
-    turnTo(current - 1);
-});
 
 // Opening the book goes to the first page, closing it goes back to the cover
 cover.addEventListener("click", function () {

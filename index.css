@@ -72,27 +72,14 @@ img {
     max-width: 100%;
 }
 
-/* Stage: arrows on each side of the book, info underneath */
+/* Stage: just the book, in the middle of the desk */
 .stage {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1100px) 56px;
+    grid-template-columns: minmax(0, 1100px);
     justify-content: center;
-    align-items: center;
     align-content: center;
-    column-gap: 56px;
-    row-gap: 24px;
     min-height: 100vh;
-    padding: 48px 24px;
-}
-
-.book {
-    grid-column: 2;
-}
-
-.book-info {
-    grid-column: 1 / -1;
-    justify-self: center;
-    text-align: center;
+    padding: 48px 64px;
 }
 
 /* Spreads and pages */
@@ -441,41 +428,6 @@ img {
     text-underline-offset: 4px;
 }
 
-/* Controls */
-.arrow {
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(238, 242, 241, 0.5);
-    border-radius: 6px;
-    font-size: 22px;
-    color: var(--light);
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.arrow:hover {
-    background-color: var(--light);
-    color: var(--desk);
-}
-
-.arrow:disabled {
-    opacity: 0.3;
-    cursor: default;
-}
-
-.arrow:disabled:hover {
-    background-color: transparent;
-    color: var(--light);
-}
-
-.book-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
 /* The page numbers printed on the pages replace the counter on screen.
    The counter stays hidden so screen readers still announce each turn. */
 .page-counter {
@@ -485,12 +437,6 @@ img {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-}
-
-.hint {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    opacity: 0.7;
 }
 
 /* Book theme */
@@ -820,15 +766,7 @@ img {
     }
 
     .stage {
-        grid-template-columns: 44px minmax(0, 1fr) 44px;
-        column-gap: 44px;
-        padding: 32px 16px;
-    }
-
-    .arrow {
-        width: 44px;
-        height: 44px;
-        font-size: 18px;
+        padding: 32px 56px 32px 24px;
     }
 
     .page {
@@ -884,16 +822,13 @@ img {
         --book-height: 600px;
     }
 
-    /* The book takes the full width, with the arrows underneath it */
+    /* The book takes the full width */
     .stage {
-        grid-template-columns: 1fr 1fr;
-        row-gap: 16px;
+        grid-template-columns: minmax(0, 480px);
         padding: 20px 16px 32px;
     }
 
     .book {
-        grid-column: 1 / -1;
-        grid-row: 1;
         max-width: 480px;
         width: 100%;
         justify-self: center;
@@ -905,30 +840,16 @@ img {
     .book:has(.cover.is-visible) .book-tabs {
         top: auto;
         bottom: 100%;
-        left: 12px;
+        left: 8px;
         flex-direction: row;
+        gap: 4px;
     }
 
     .book-tabs a {
         writing-mode: horizontal-tb;
-        padding: 6px 9px 4px;
+        padding: 6px 7px 4px;
         border-radius: 6px 6px 0 0;
-    }
-
-    .arrow-prev {
-        grid-row: 2;
-        grid-column: 1;
-        justify-self: start;
-    }
-
-    .arrow-next {
-        grid-row: 2;
-        grid-column: 2;
-        justify-self: end;
-    }
-
-    .book-info {
-        grid-row: 3;
+        font-size: 10px;
     }
 
     .cover {
@@ -1044,10 +965,6 @@ a:focus-visible,
 button:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
-}
-
-.arrow:focus-visible {
-    outline-color: var(--light);
 }
 
 .page:focus,
