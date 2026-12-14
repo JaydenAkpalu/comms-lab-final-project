@@ -188,6 +188,10 @@ function flipPage(index) {
     book.appendChild(flipper);
 
     flipper.addEventListener("animationend", function () {
+        // A drag that was let go too early tidies up after itself instead
+        if (flipper.classList.contains("cancelled")) {
+            return;
+        }
         flipper.remove();
         under.remove();
         isTurning = false;
@@ -212,6 +216,9 @@ function turnSinglePage(index) {
     book.appendChild(flipper);
 
     flipper.addEventListener("animationend", function () {
+        if (flipper.classList.contains("cancelled")) {
+            return;
+        }
         if (!goingForward) {
             showView(index);
         }
@@ -348,6 +355,105 @@ nextCorner.addEventListener("click", function () {
 prevCorner.addEventListener("click", function () {
     turnTo(current - 1);
 });
+
+// Dragging a corner: the page follows your mouse or finger.
+// The turn starts as normal, but its animation is paused and moved by hand.
+let drag = null;
+
+function startDrag(event, direction) {
+    const from = current;
+    const target = current + direction;
+
+    // Opening and closing the cover have their own two-step animation,
+    // so those stay as clicks
+    if (event.button !== 0 || isTurning || reducedMotion.matches ||
+        current === 0 || target <= 0 || target >= views.length) {
+        return;
+    }
+
+    event.preventDefault();
+    turnTo(target);
+
+    const flipper = book.querySelector(".flipper");
+    const animation = flipper.getAnimations()[0];
+    animation.pause();
+    animation.currentTime = 0;
+
+    // A page is half the book on desktop, the whole book on phones
+    let pageWidth = book.offsetWidth / 2;
+    if (isPhone()) {
+        pageWidth = book.offsetWidth;
+    }
+
+    drag = {
+        flipper: flipper,
+        animation: animation,
+        direction: direction,
+        from: from,
+        startX: event.clientX,
+        pageWidth: pageWidth,
+        duration: animation.effect.getTiming().duration,
+        progress: 0,
+        moved: false
+    };
+}
+
+function moveDrag(event) {
+    if (drag === null) {
+        return;
+    }
+
+    // Moving left turns forward, moving right turns back
+    const distance = (event.clientX - drag.startX) * -drag.direction;
+
+    if (Math.abs(event.clientX - drag.startX) > 5 && !drag.moved) {
+        drag.moved = true;
+        // While dragging, the page follows the pointer evenly
+        drag.flipper.style.animationTimingFunction = "linear";
+    }
+
+    drag.progress = Math.min(Math.max(distance / drag.pageWidth, 0), 1);
+    drag.animation.currentTime = drag.progress * drag.duration;
+}
+
+function endDrag() {
+    if (drag === null) {
+        return;
+    }
+
+    const d = drag;
+    drag = null;
+
+    // A click without dragging, or a drag past halfway, finishes the turn
+    if (!d.moved || d.progress > 0.5) {
+        d.animation.play();
+        return;
+    }
+
+    // Otherwise the page falls back to where it was
+    d.flipper.classList.add("cancelled");
+    d.animation.reverse();
+    d.animation.finished.then(function () {
+        const leftovers = book.querySelectorAll(".flipper, .under");
+        for (let i = 0; i < leftovers.length; i++) {
+            leftovers[i].remove();
+        }
+        showView(d.from);
+        isTurning = false;
+    });
+}
+
+nextCorner.addEventListener("pointerdown", function (event) {
+    startDrag(event, 1);
+});
+
+prevCorner.addEventListener("pointerdown", function (event) {
+    startDrag(event, -1);
+});
+
+document.addEventListener("pointermove", moveDrag);
+document.addEventListener("pointerup", endDrag);
+document.addEventListener("pointercancel", endDrag);
 
 // Swiping left or right on a touch screen turns pages
 const minSwipe = 50;
