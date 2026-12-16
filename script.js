@@ -412,8 +412,18 @@ function startDrag(event, direction) {
 
     const flipper = book.querySelector(".flipper");
     const animation = flipper.getAnimations()[0];
-    animation.pause();
-    animation.currentTime = 0;
+
+    // The shadows have their own animations, so they move with the page too
+    // (only keyframe animations, not hover transitions)
+    const all = book.getAnimations({ subtree: true });
+    const animations = [];
+    for (let i = 0; i < all.length; i++) {
+        if (all[i].animationName) {
+            all[i].pause();
+            all[i].currentTime = 0;
+            animations.push(all[i]);
+        }
+    }
 
     // A page is half the book on desktop, the whole book on phones
     let pageWidth = book.offsetWidth / 2;
@@ -424,6 +434,7 @@ function startDrag(event, direction) {
     drag = {
         flipper: flipper,
         animation: animation,
+        animations: animations,
         direction: direction,
         from: from,
         startX: event.clientX,
@@ -449,7 +460,9 @@ function moveDrag(event) {
     }
 
     drag.progress = Math.min(Math.max(distance / drag.pageWidth, 0), 1);
-    drag.animation.currentTime = drag.progress * drag.duration;
+    for (let i = 0; i < drag.animations.length; i++) {
+        drag.animations[i].currentTime = drag.progress * drag.duration;
+    }
 }
 
 function endDrag() {
@@ -462,13 +475,17 @@ function endDrag() {
 
     // A click without dragging, or a drag past halfway, finishes the turn
     if (!d.moved || d.progress > 0.5) {
-        d.animation.play();
+        for (let i = 0; i < d.animations.length; i++) {
+            d.animations[i].play();
+        }
         return;
     }
 
     // Otherwise the page falls back to where it was
     d.flipper.classList.add("cancelled");
-    d.animation.reverse();
+    for (let i = 0; i < d.animations.length; i++) {
+        d.animations[i].reverse();
+    }
     d.animation.finished.then(function () {
         const leftovers = book.querySelectorAll(".flipper, .under");
         for (let i = 0; i < leftovers.length; i++) {
