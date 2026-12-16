@@ -65,6 +65,7 @@ function showView(index) {
 
     updateCounter();
     updateTabs();
+    updateEdges();
 }
 
 // Not shown on screen, only read out by screen readers
@@ -79,6 +80,41 @@ function updateCounter() {
         const rightPage = current * 2;
         pageCounter.textContent = "Pages " + leftPage + "–" + rightPage + " of " + pages.length;
     }
+}
+
+// The stacked page edges: the pages you've read pile up on the left,
+// the ones still to read get thinner on the right
+const maxEdges = 12;
+
+function makeEdges(count, side) {
+    const layers = [];
+
+    for (let i = 1; i <= count; i++) {
+        // Alternate two shades so each page edge shows as a thin line
+        let colour = "#e3e7e4";
+        if (i % 2 === 0) {
+            colour = "#b3bcb8";
+        }
+        layers.push(side * i + "px " + i + "px 0 " + colour);
+    }
+
+    if (layers.length === 0) {
+        return "0 0 transparent";
+    }
+    return layers.join(", ");
+}
+
+function updateEdges() {
+    let progress = 0;
+    if (current > 1) {
+        progress = (current - 1) / (views.length - 2);
+    }
+
+    const leftCount = Math.round(maxEdges * progress);
+    const rightCount = maxEdges - leftCount;
+
+    book.style.setProperty("--left-edges", makeEdges(leftCount, -1));
+    book.style.setProperty("--right-edges", makeEdges(rightCount, 1));
 }
 
 // Highlights the tab for the section you're looking at
